@@ -1,0 +1,55 @@
+from abc import ABC, abstractmethod
+
+
+class Document(ABC):
+    @abstractmethod
+    def print(self):
+        pass
+
+    def prepare_for_printing(self):
+        print("Підготовка документа до друку...")
+        self.print()
+
+
+class PDFDocument(Document):
+    def print(self):
+        print("Друк PDF-документа")
+
+
+class WordDocument(Document):
+    def print(self):
+        print("Друк Word-документа")
+
+
+class ExcelDocument(Document):
+    def print(self):
+        print("Друк Excel-документа")
+
+
+class DocumentFactory:
+    @staticmethod
+    def create_document(document_type):
+        if document_type.lower() == "pdf":
+            return PDFDocument()
+        elif document_type.lower() == "word":
+            return WordDocument()
+        elif document_type.lower() == "excel":
+            return ExcelDocument()
+        else:
+            raise ValueError("Невідомий тип документа")
+
+
+def main():
+    documents = [
+        DocumentFactory.create_document("pdf"),
+        DocumentFactory.create_document("word"),
+        DocumentFactory.create_document("excel")
+    ]
+
+    for document in documents:
+        document.prepare_for_printing()
+        print()
+
+
+if __name__ == "__main__":
+    main()
