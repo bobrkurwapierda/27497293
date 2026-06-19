@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+
+class Product
+{
+    private static int createdProductsCount = 0;
+
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+
+    public Product(string name, decimal price)
+    {
+        Name = name;
+        Price = price;
+        createdProductsCount++;
+    }
+
+    public static int GetCreatedProductsCount()
+    {
+        return createdProductsCount;
+    }
+
+    public virtual void ShowInfo()
+    {
+        Console.WriteLine($"Назва продукту: {Name}");
+        Console.WriteLine($"Ціна: {Price} грн");
+        Console.WriteLine($"Кількість створених продуктів: {createdProductsCount}");
+    }
+}
+
+class ElectronicProduct : Product
+{
+    public int WarrantyPeriod { get; set; }
+
+    public ElectronicProduct(string name, decimal price, int warrantyPeriod)
+        : base(name, price)
+    {
+        WarrantyPeriod = warrantyPeriod;
+    }
+
+    public override void ShowInfo()
+    {
+        Console.WriteLine("Електронний продукт");
+        base.ShowInfo();
+        Console.WriteLine($"Гарантійний період: {WarrantyPeriod} міс.");
+        Console.WriteLine();
+    }
+}
+
+class ClothingProduct : Product
+{
+    public string Size { get; set; }
+
+    public ClothingProduct(string name, decimal price, string size)
+        : base(name, price)
+    {
+        Size = size;
+    }
+
+    public override void ShowInfo()
+    {
+        Console.WriteLine("Одяг");
+        base.ShowInfo();
+        Console.WriteLine($"Розмір: {Size}");
+        Console.WriteLine();
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Product> products = new List<Product>
+        {
+            new ElectronicProduct("Ноутбук", 35000, 24),
+            new ElectronicProduct("Смартфон", 18000, 12),
+            new ClothingProduct("Футболка", 700, "M"),
+            new ClothingProduct("Куртка", 2500, "L")
+        };
+
+        foreach (Product product in products)
+        {
+            product.ShowInfo();
+        }
+
+        Console.WriteLine($"Усього створено продуктів: {Product.GetCreatedProductsCount()}");
+    }
+}
